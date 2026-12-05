@@ -9,7 +9,7 @@
     </requires>
     <extension point="xbmc.service" library="service.py" start="startup"/>
     <extension point="xbmc.addon.metadata">
-        <path>plugin.video.tidb-K3/plugin.video.tidb-2.2.1+K3.7.MOD.TMDBH.zip</path>
+        <path>TheIntroDB%202.2.1+K3.MOD.TMDBH/plugin.video.tidb-2.2.1+K3.7.MOD.TMDBH.zip</path>
         <summary lang="en_GB">Skip intro, recap, credits, and preview segments in movies and TV shows using TheIntroDB</summary>
         <summary lang="it_IT">Salta intro, riepilogo, titoli di coda e anteprime in film e serie TV con TheIntroDB</summary>
         <description lang="en_GB">Looks up segment timings from TheIntroDB while you watch. Uses TVDB ids first, then TMDB, then IMDb ids (tt…) with season/episode. When the show has a next episode, skipping the credits starts it.</description>
@@ -215,7 +215,7 @@
       - 0.1.1: corretto il caricamento delle traduzioni italiane.
       - Prima versione: cronologia, Continua a guardare, Già visti, watchlist, collezioni e widget stabili.</news>
     <license>GPL-3.0-or-later</license>
-        <path>script.sxme.helper/script.sxme.helper-0.1.53.zip</path>
+        <path>SXMe%20Helper/script.sxme.helper-0.1.53.zip</path>
     </extension>
 </addon>
 <addon id="service.upnext" name="UpNext" version="2.0.30+nat80.6" provider-name="im85288, MoojMidge, nat80">
