@@ -120,12 +120,6 @@ def build_addons_xml(zips):
     # group by addon id, pick zip with lexically largest basename
     groups = {}
     for zp in zips:
-        # Only the repository.kubo repo add-on from repo/ is part of this catalog.
-        # Other repository add-ons stored under repo/ (jurialmunkey, tidb.repo, ...)
-        # are kept browsable via index.html but excluded from addons.xml.
-        rel_parts = zp.relative_to(ROOT).parts
-        if len(rel_parts) > 1 and rel_parts[0] == "repo" and not zp.name.startswith("repository.kubo"):
-            continue
         info = extract_addon_element(zp)
         if info is None:
             continue
@@ -135,9 +129,6 @@ def build_addons_xml(zips):
         # Encode spaces as %20 so the request is valid.
         rel_path = rel_path.replace(" ", "%20")
         element = _inject_path(element, rel_path)
-        # extra safety: never import a repo/* add-on other than repository.kubo
-        if len(rel_parts) > 1 and rel_parts[0] == "repo" and addon_id != "repository.kubo":
-            continue
         groups.setdefault(addon_id, []).append((zp.name, element))
     chosen = []
     for addon_id in sorted(groups):
