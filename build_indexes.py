@@ -131,6 +131,9 @@ def build_addons_xml(zips):
             continue
         addon_id, _version, element = info
         rel_path = zp.relative_to(ROOT).as_posix()
+        # Kodi does not URL-encode spaces in <path>, causing HTTP 400 on GitHub Pages.
+        # Encode spaces as %20 so the request is valid.
+        rel_path = rel_path.replace(" ", "%20")
         element = _inject_path(element, rel_path)
         # extra safety: never import a repo/* add-on other than repository.kubo
         if len(rel_parts) > 1 and rel_parts[0] == "repo" and addon_id != "repository.kubo":
@@ -218,4 +221,3 @@ def main():
 
 if __name__ == "__main__":
     main()
- 
