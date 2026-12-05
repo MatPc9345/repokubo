@@ -9,7 +9,7 @@
     </requires>
     <extension point="xbmc.service" library="service.py" start="startup"/>
     <extension point="xbmc.addon.metadata">
-        <path>TheIntroDB%202.2.1+K3.MOD.TMDBH/plugin.video.tidb-2.2.1+K3.7.MOD.TMDBH.zip</path>
+        <path>plugin.video.tidb-K3/plugin.video.tidb-2.2.1+K3.7.MOD.TMDBH.zip</path>
         <summary lang="en_GB">Skip intro, recap, credits, and preview segments in movies and TV shows using TheIntroDB</summary>
         <summary lang="it_IT">Salta intro, riepilogo, titoli di coda e anteprime in film e serie TV con TheIntroDB</summary>
         <description lang="en_GB">Looks up segment timings from TheIntroDB while you watch. Uses TVDB ids first, then TMDB, then IMDb ids (tt…) with season/episode. When the show has a next episode, skipping the credits starts it.</description>
