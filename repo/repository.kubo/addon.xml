@@ -28,6 +28,7 @@
             Kodi add-on repository maintained by Kubo.
         </description>
         <platform>all</platform>
+        <path>repo/repository.kubo-0.1.0.zip</path>
     </extension>
 
 </addon>

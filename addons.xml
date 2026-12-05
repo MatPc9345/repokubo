@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addons>
+<addon id="plugin.video.tidb"
+       name="TheIntroDB Kodi Addon"
+       version="2.2.1+K3.7"
+       provider-name="TheIntroDB">
+    <requires>
+        <import addon="xbmc.python" version="3.0.1"/>
+    </requires>
+    <extension point="xbmc.service" library="service.py" start="startup"/>
+    <extension point="xbmc.addon.metadata">
+        <path>plugin.video.tidb-2.2.1.zip</path>
+        <summary lang="en_GB">Skip intro, recap, credits, and preview segments in movies and TV shows using TheIntroDB</summary>
+        <summary lang="it_IT">Salta intro, riepilogo, titoli di coda e anteprime in film e serie TV con TheIntroDB</summary>
+        <description lang="en_GB">Looks up segment timings from TheIntroDB while you watch. Uses TVDB ids first, then TMDB, then IMDb ids (tt…) with season/episode. When the show has a next episode, skipping the credits starts it.</description>
+        <description lang="it_IT">Recupera i tempi dei segmenti da TheIntroDB durante la visione. Usa prima gli ID TVDB, poi TMDB, infine gli ID IMDb (tt…) con stagione/episodio. Se la serie ha un episodio successivo, saltare i titoli di coda lo avvia.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <assets>
+            <icon>resources/icon.png</icon>
+        </assets>
+        <news lang="en_GB">v2.2.1+K3.7 - The end-of-episode lead is now exactly the time you set, fixed or by length, with no half-duration cap on short episodes</news>
+        <news lang="it_IT">v2.2.1+K3.7 - Il preavviso di fine episodio è ora esattamente il tempo impostato, fisso o per durata, senza il limite di metà durata sugli episodi brevi</news>
+        <news lang="en_GB">v2.2.1+K3.6 - The end-of-episode prompt help now says it only appears when TheIntroDB has no credits or preview timings for that title</news>
+        <news lang="it_IT">v2.2.1+K3.6 - L'aiuto dell'avviso di fine episodio dice ora che compare solo quando TheIntroDB non ha tempi di crediti o anteprime per quel titolo</news>
+        <news lang="en_GB">v2.2.1+K3.5 - Settings labels now tell the end-of-episode prompt apart from the automatic start of the next episode: the prompt offers it, only the countdown setting starts it</news>
+        <news lang="it_IT">v2.2.1+K3.5 - Le etichette delle impostazioni distinguono l'avviso di fine episodio dall'avvio automatico dell'episodio successivo: l'avviso lo propone, lo avvia solo l'impostazione allo scadere</news>
+        <news lang="en_GB">v2.2.1+K3.4 - Turning off the next-episode prompt now hides its timing, lead and countdown settings, instead of leaving them visible and doing nothing</news>
+        <news lang="it_IT">v2.2.1+K3.4 - Disattivando l'avviso «Episodio successivo» le sue impostazioni di tempo, preavviso e countdown spariscono, invece di restare visibili senza effetto</news>
+        <news lang="en_GB">v2.2.1+K3.3 - The end-of-episode prompt counts the seconds left in the file in a circle next to the next-episode button, and a setting chooses what happens at zero: do nothing or start the next episode</news>
+        <news lang="it_IT">v2.2.1+K3.3 - Il prompt di fine episodio conta i secondi che mancano al file in un cerchio accanto al pulsante dell'episodio successivo, e un'impostazione sceglie cosa succede allo scadere: non fare nulla oppure avviare l'episodio successivo</news>
+        <news lang="en_GB">v2.2.1+K3.2 - The end-of-episode prompt is timed by video length by default: the five length bands apply out of the box, and one fixed time for every episode remains available in settings</news>
+        <news lang="it_IT">v2.2.1+K3.2 - L'avviso di fine episodio è ora impostato per durata del video di default: le cinque fasce valgono subito, e resta disponibile un unico tempo fisso per ogni episodio nelle impostazioni</news>
+        <news lang="en_GB">v2.2.1+K3.1 - The end-of-episode prompt can now be timed by video length: five length bands (under 10, 10-20, 20-40, 40-60 and over 60 minutes) each with its own lead, or one fixed time for every episode as before</news>
+        <news lang="it_IT">v2.2.1+K3.1 - L'avviso di fine episodio si può ora impostare in base alla durata del video: cinque fasce (sotto 10, 10-20, 20-40, 40-60 e oltre 60 minuti) ognuna con il proprio preavviso, oppure un unico tempo fisso per ogni episodio come prima</news>
+        <news lang="en_GB">v2.2.1+K3.0 - The next episode started through TMDb Helper now keeps the player that is already playing, so it no longer asks which player to use, and the Kodi library no longer offers an episode that has not aired yet</news>
+        <news lang="it_IT">v2.2.1+K3.0 - L'episodio successivo avviato tramite TMDb Helper mantiene il player già in uso, quindi non chiede più quale player usare, e la libreria Kodi non propone più un episodio non ancora andato in onda</news>
+        <news lang="en_GB">v2.2.1+K2.29 - Next episode settings are clearer: each label says which app's plays that source covers, help lines explain movies, the half-duration limit and that only the app which started playback is asked, and the TMDb Helper and S4Me sources are greyed out when those add-ons are not installed</news>
+        <news lang="it_IT">v2.2.1+K2.29 - Impostazioni dell'episodio successivo più chiare: ogni etichetta dice quali play copre quella sorgente, le righe di aiuto spiegano i film, il limite di metà durata e che viene interrogata solo l'app che ha avviato la riproduzione, e le sorgenti TMDb Helper e S4Me si disattivano quando quegli add-on non sono installati</news>
+        <news lang="en_GB">v2.2.1+K2.28 - With S4Me the next episode is opened directly again, as before; only the episodes S4Me queues on its own are still removed from the video playlist, so stopping an episode no longer shows the "skipping unplayable item" errors</news>
+        <news lang="it_IT">v2.2.1+K2.28 - Con S4Me l'episodio successivo torna ad aprirsi direttamente come prima; restano tolti dalla playlist video solo gli episodi che S4Me mette in coda da solo, così fermando un episodio non compaiono più gli errori "skipping unplayable item"</news>
+        <news lang="en_GB">v2.2.1+K2.27 - The episodes S4Me queues on its own are removed from the video playlist when playback starts, so stopping an episode no longer shows the "skipping unplayable item" errors</news>
+        <news lang="it_IT">v2.2.1+K2.27 - Gli episodi che S4Me mette in coda da solo vengono tolti dalla playlist video all'avvio della riproduzione, così fermando un episodio non compaiono più gli errori "skipping unplayable item"</news>
+        <news lang="en_GB">v2.2.1+K2.26 - With S4Me the next episode is queued after the one playing and the current file is taken to its last second, so the playlist advances by itself: the video window no longer closes while S4Me resolves the new episode. TMDb Helper and the Kodi library still open the next episode directly</news>
+        <news lang="it_IT">v2.2.1+K2.26 - Con S4Me l'episodio successivo viene messo in coda dopo quello in riproduzione e il file corrente viene portato al suo ultimo secondo, così la playlist avanza da sola: la finestra video non si chiude più mentre S4Me risolve il nuovo episodio. TMDb Helper e la libreria Kodi continuano ad aprire il successivo direttamente</news>
+        <news lang="en_GB">v2.2.1+K2.25 - The TMDb Helper play record is now matched against season and episode taken from the player's InfoTag when Player.GetItem reports -1 for a plugin item, so a play started by TMDb Helper with any player gets its next episode</news>
+        <news lang="it_IT">v2.2.1+K2.25 - Il record di play di TMDb Helper viene ora confrontato con stagione ed episodio presi dall'InfoTag del player quando Player.GetItem riporta -1 per un item plugin, quindi un play avviato da TMDb Helper con qualsiasi player riceve il suo episodio successivo</news>
+        <news lang="en_GB">v2.2.1+K2.24 - The next episode is opened directly again instead of being queued first: the queued item could not be played through TMDb Helper and stayed in the playlist, so Kodi reported "Playlist Player: skipping unplayable item" every time an episode was interrupted</news>
+        <news lang="it_IT">v2.2.1+K2.24 - L'episodio successivo viene di nuovo aperto direttamente invece di essere messo prima in coda: l'elemento in coda non era riproducibile da TMDb Helper e restava nella playlist, quindi Kodi segnalava "Playlist Player: skipping unplayable item" ogni volta che un episodio veniva interrotto</news>
+        <news lang="en_GB">v2.2.1+K2.23 - A play started by TMDb Helper with any player now gets its next episode: the play record is matched against the ids the playing item declares, not only against properties written by TMDb Helper's own monitor. The change to the next episode now happens inside the active playlist, so the video window no longer closes while the next stream loads</news>
+        <news lang="it_IT">v2.2.1+K2.23 - Un play avviato da TMDb Helper con qualsiasi player riceve ora il suo episodio successivo: il record del play viene confrontato con gli id che l'item in riproduzione dichiara, non solo con le proprietà scritte dal monitor di TMDb Helper. Il passaggio all'episodio successivo avviene ora dentro la playlist attiva, quindi la finestra video non si chiude più mentre il nuovo flusso si carica</news>
+        <news lang="en_GB">v2.2.1+K2.22 - Library episodes now take the series IMDb/TMDB ids from the TV show record instead of the episode's own ids, an s4me folder play rolls over to the next season, unreleased s4me episodes are no longer offered as next, credits markers without a start time are ignored, and the old episode is no longer left paused when the next one fails to open</news>
+        <news lang="it_IT">v2.2.1+K2.22 - Gli episodi di libreria prendono ora IMDb/TMDB della serie dal record TV show invece che dalla puntata, il play da una cartella s4me passa alla stagione successiva, gli episodi s4me non ancora usciti non vengono più proposti come successivi, i marker dei titoli di coda senza inizio vengono ignorati e il vecchio episodio non resta più in pausa se il successivo non si apre</news>
+        <news lang="en_GB">v2.2.1+K2.21 - The next episode started inside S4Me now shows the series poster for every episode, like S4Me's own episode list, instead of a different still for each one</news>
+        <news lang="it_IT">v2.2.1+K2.21 - L'episodio successivo avviato dentro S4Me mostra ora la locandina della serie per ogni puntata, come la lista episodi di S4Me, invece di un'immagine diversa per ogni episodio</news>
+        <news lang="en_GB">v2.2.1+K2.20 - S4Me's fakevideo.mp4, shown briefly while a library episode is resolved, is now ignored like TMDbHelper's dummy.mp4: it takes no part in playback tracking or in the next episode</news>
+        <news lang="it_IT">v2.2.1+K2.20 - Il fakevideo.mp4 di S4Me, mostrato per un attimo mentre viene risolto un episodio di libreria, viene ora ignorato come il dummy.mp4 di TMDbHelper: non partecipa più al monitoraggio della riproduzione né all'episodio successivo</news>
+        <news lang="en_GB">v2.2.1+K2.19 - The next episode started inside S4Me now keeps the metadata S4Me shows: its plot, air date, rating, still image, the series title, poster and fanart, and the IMDb/TVDB ids, instead of opening with only the show and episode numbers</news>
+        <news lang="it_IT">v2.2.1+K2.19 - L'episodio successivo avviato dentro S4Me mantiene i metadati che S4Me mostra: trama, data di messa in onda, voto, immagine dell'episodio, titolo, locandina e fanart della serie e gli id IMDb/TVDB, invece di partire con i soli numeri di serie ed episodio</news>
+        <news lang="en_GB">v2.2.1+K2.18 - A library episode whose .strm file an add-on resolves into a new stream no longer gets a next episode from S4Me when the library source is off: the library now recognises the episode it is playing by show and number, and TMDb Helper's own play record still wins over it</news>
+        <news lang="it_IT">v2.2.1+K2.18 - Un episodio di libreria il cui file .strm viene risolto da un addon in un nuovo flusso non riceve più l'episodio successivo da S4Me quando la sorgente libreria è spenta: la libreria ora riconosce l'episodio in riproduzione per serie e numero, e il record di play di TMDb Helper continua ad avere la precedenza</news>
+        <news lang="en_GB">v2.2.1+K2.17 - A Kodi library episode no longer gets a next episode when the library source is off: Player.GetItem was refused as a whole for two properties that cannot be requested, so the library never claimed the play and TMDb Helper or S4Me answered instead</news>
+        <news lang="it_IT">v2.2.1+K2.17 - Un episodio della libreria Kodi non riceve più l'episodio successivo quando la sorgente libreria è spenta: Player.GetItem veniva rifiutata per intero a causa di due proprietà non richiedibili, quindi la libreria non rivendicava il play e rispondeva TMDb Helper o S4Me</news>
+        <news lang="en_GB">v2.2.1+K2.16 - Next Episode settings moved into General, and the settings file converted to the extended format that groups need: the old format ignored them, which is why that menu did not appear</news>
+        <news lang="it_IT">v2.2.1+K2.16 - Impostazioni dell'episodio successivo spostate in Generale e file delle impostazioni convertito al formato esteso, quello che serve ai gruppi: il formato vecchio li ignorava, ed è per questo che il menu non appariva</news>
+        <news lang="en_GB">v2.2.1+K2.15 - Next Episode settings are split into Prompt and Sources groups, and the lead time is now a 5 to 300 second slider</news>
+        <news lang="it_IT">v2.2.1+K2.15 - Le impostazioni dell'episodio successivo sono divise nei gruppi Avviso e Sorgenti, e il preavviso è ora uno slider da 5 a 300 secondi</news>
+        <news lang="en_GB">v2.2.1+K2.14 - The add-on that started the play owns the next episode: the Kodi library, TMDb Helper or S4Me is chosen once per file and only that add-on is asked. The choice is cleared when playback stops, so an S4Me play no longer inherits a previous TMDb Helper play</news>
+        <news lang="it_IT">v2.2.1+K2.14 - L'episodio successivo appartiene all'addon che ha avviato la riproduzione: libreria Kodi, TMDb Helper o S4Me viene scelto una volta per file e solo quello viene interrogato. La scelta si azzera alla fine della riproduzione, quindi un play S4Me non eredita più un precedente play di TMDb Helper</news>
+        <news lang="en_GB">v2.2.1+K2.13 - The next episode always comes from TMDb Helper when TMDb Helper started the play, even if the stream comes from S4Me: S4Me can no longer take it over and start the next episode with its own sources</news>
+        <news lang="it_IT">v2.2.1+K2.13 - L'episodio successivo arriva sempre da TMDb Helper quando è TMDb Helper ad aver avviato la riproduzione, anche se il flusso viene da S4Me: S4Me non può più prenderselo e avviare l'episodio successivo con le proprie sorgenti</news>
+        <news lang="en_GB">v2.2.1+K2.12 - The next episode comes from the add-on that started the play: the Kodi library, TMDb Helper through its own players, or S4Me within S4Me. Each source can be switched on or off in settings; the library is off by default. The next episode built for S4Me now carries its show and episode title instead of the stream file name</news>
+        <news lang="it_IT">v2.2.1+K2.12 - L'episodio successivo arriva dall'addon che ha avviato la riproduzione: libreria Kodi, TMDb Helper tramite i suoi lettori, oppure S4Me all'interno di S4Me. Ogni sorgente si può attivare o disattivare nelle impostazioni; la libreria è disattiva di default. L'episodio successivo costruito per S4Me ora porta il titolo della serie e dell'episodio invece del nome del file di flusso</news>
+        <news lang="en_GB">v2.2.1+K2.11 - Next episode sources behave exactly as in K2.9: which add-on started the play is decided as before. Only internal cleanup: TMDB season data shared in one module, s4me detection written once, unused code removed</news>
+        <news lang="it_IT">v2.2.1+K2.11 - Le sorgenti dell'episodio successivo si comportano esattamente come in K2.9: quale addon ha avviato il play viene deciso come prima. Solo pulizia interna: dati stagione TMDB in un solo modulo, rilevamento s4me scritto una volta, codice inutilizzato rimosso</news>
+        <news lang="en_GB">v2.2.1+K2.9 - Internal refactor: player.py now only handles the playback lifecycle; TMDbHelper, s4me and Kodi library logic moved to the providers/ package (no functional change)</news>
+        <news lang="it_IT">v2.2.1+K2.9 - Refactoring interno: player.py gestisce solo il ciclo di vita della riproduzione; la logica TMDbHelper, s4me e libreria Kodi è stata spostata nel package providers/ (nessun cambio funzionale)</news>
+        <news lang="en_GB">v2.2.1+K2.8 - Next episode support for plugin.video.s4me without using TMDbHelper players; skip credits when no released next episode exists</news>
+        <news lang="it_IT">v2.2.1+K2.8 - Supporto episodio successivo per plugin.video.s4me senza usare i lettori TMDbHelper; mostra salta titoli di coda se non esiste un episodio successivo rilasciato</news>
+        <news lang="en_GB">v2.2.1+K2.7 - The next episode is looked up and started through TMDbHelper only when TMDbHelper started the play: skipping credits or a preview of a file opened by another add-on no longer opens one of its players</news>
+        <news lang="it_IT">v2.2.1+K2.7 - L'episodio successivo viene cercato e avviato tramite TMDbHelper solo se è TMDbHelper ad aver avviato la riproduzione: saltare titoli di coda o anteprima di un file aperto da un altro addon non apre più i suoi lettori</news>
+        <news lang="en_GB">v2.2.1+K2.6 - TMDbHelper ids are used only for the playback its own player flow starts: a file another add-on opens is no longer identified from its properties and stays with the ids Kodi reports</news>
+        <news lang="it_IT">v2.2.1+K2.6 - Gli ID di TMDbHelper valgono solo per la riproduzione avviata dal suo flusso di play: un file aperto da un altro addon non viene più identificato dalle sue proprietà e resta agli ID forniti da Kodi</news>
+        <news lang="en_GB">v2.2.1+K2.5 - Next Episode no longer depends on TheIntroDB having credits timings: when none is saved, the prompt appears near the end of the episode, driven by the playback clock</news>
+        <news lang="it_IT">v2.2.1+K2.5 - L'episodio successivo non dipende più dai tempi dei titoli di coda su TheIntroDB: se mancano, il pulsante appare verso la fine dell'episodio, guidato dall'orologio di riproduzione</news>
+        <news lang="en_GB">v2.2.1+K2.4 - Ids come from TMDbHelper only: the production-code and script.trakt.ids fallbacks are removed, so they can no longer pass on stale or wrong ids</news>
+        <news lang="it_IT">v2.2.1+K2.4 - Gli ID arrivano solo da TMDbHelper: rimossi i fallback su production code e script.trakt.ids, che potevano fornire ID vecchi o sbagliati</news>
+        <news lang="en_GB">v2.2.1+K2.3 - Next episode works again with TMDbHelper 6.22+: seasons and episodes are read from its ItemDetails database, with the old cache kept as fallback for earlier versions</news>
+        <news lang="it_IT">v2.2.1+K2.3 - L'episodio successivo torna a funzionare con TMDbHelper 6.22+: stagioni ed episodi sono letti dal suo database ItemDetails, con la vecchia cache come fallback per le versioni precedenti</news>
+        <news lang="en_GB">v2.2.1+K2.3 - The year no longer discards TMDbHelper's ids for episodes, where it is the air year while the item carries the series year</news>
+        <news lang="it_IT">v2.2.1+K2.3 - L'anno non scarta più gli ID di TMDbHelper sugli episodi, dove è quello di messa in onda mentre l'item porta l'anno della serie</news>
+        <news lang="en_GB">v2.2.1+K2.2 - Auto-skip on credits/preview moves to the next episode when there is one, instead of only seeking to the end</news>
+        <news lang="it_IT">v2.2.1+K2.2 - Il salto automatico dei titoli di coda e anteprime passa all'episodio successivo quando esiste, invece di limitarsi a spostarsi alla fine</news>
+        <news lang="en_GB">v2.2.1+K2.2 - Next Episode for streamer playback: read TMDbHelper's cached season/episode lists to find the following episode, then let TMDbHelper start it (season rollover included); skip scrolling credits when a next episode exists</news>
+        <news lang="it_IT">v2.2.1+K2.2 - Episodio successivo per la riproduzione dagli streamer: legge le liste di stagioni ed episodi in cache di TMDbHelper per trovare l'episodio seguente e lo avvia tramite TMDbHelper (cambio stagione incluso)</news>
+        <news lang="en_GB">v2.2.1+K2.1 - Identify streamer playback via TMDbHelper (player properties, PlayerInfoString) plus code/production-code and script.trakt.ids fallbacks; skip TMDbHelper dummy file</news>
+        <news lang="it_IT">v2.2.1+K2.1 - Riconosce la riproduzione dagli streamer tramite TMDbHelper (proprietà del player, PlayerInfoString) con fallback su code/production code e script.trakt.ids; ignora il file dummy di TMDbHelper</news>
+        <news lang="en_GB">v2.2.0 - Add button styles and fix layout</news>
+        <news lang="en_GB">v2.1.0 - Add report segment button setting and bug fixes</news>
+    </extension>
+</addon>
+<addon
+    id="repository.kubo"
+    name="KUBO"
+    version="0.1.0"
+    provider-name="MatPc9345">
+
+    <requires>
+        <import addon="xbmc.addon" version="12.0.0"/>
+    </requires>
+
+    <extension point="xbmc.addon.repository">
+        <dir>
+            <info compressed="false">https://matpc9345.github.io/repokubo/addons.xml</info>
+            <checksum>https://matpc9345.github.io/repokubo/addons.xml.md5</checksum>
+            <datadir>https://matpc9345.github.io/repokubo/</datadir>
+            <hashes>false</hashes>
+        </dir>
+    </extension>
+
+    <extension point="xbmc.addon.metadata">
+        <summary lang="it_IT">Repository ufficiale KUBO</summary>
+        <summary lang="en_GB">KUBO Add-on Repository</summary>
+        <description lang="it_IT">
+            Repository di addon per Kodi gestita da MatPc9345.
+        </description>
+        <description lang="en_GB">
+            Kodi add-on repository maintained by MatPc9345.
+        </description>
+        <platform>all</platform>
+        <path>repo/repository.kubo-0.1.0.zip</path>
+    </extension>
+
+</addon>
+<addon id="script.sxme.helper" name="SXMe Helper" version="0.1.53" provider-name="Kubo">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+
+  <!-- Il tipo principale dell'addon è il primo extension point: il pluginsource deve restare qui. -->
+  <extension point="xbmc.python.pluginsource" library="plugin.py">
+    <provides>video</provides>
+  </extension>
+
+  <extension point="xbmc.service" library="service.py" start="startup"/>
+
+  <extension point="kodi.context.item">
+    <menu id="kodi.core.main">
+      <item library="context.py">
+        <label>32000</label>
+        <visible>String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.s4me/)</visible>
+      </item>
+    </menu>
+  </extension>
+
+  <extension point="xbmc.addon.metadata">
+    <platform>all</platform>
+    <summary lang="it">Assistente locale per Stream4Me: cronologia, episodi visti e widget stabili.</summary>
+    <summary lang="en">Local companion for Stream4Me: history, watched episodes and stable widgets.</summary>
+    <description lang="it">Affianca Stream4Me con cronologia, Continua a guardare, episodi già visti, watchlist, collezioni e widget stabili; la posizione e la ripresa restano di Stream4Me.</description>
+    <description lang="en">Companion for Stream4Me with history, Continue watching, watched episodes, watchlist, collections and stable widgets; playback position and resume stay in Stream4Me.</description>
+    <disclaimer lang="it">SXMe Helper è un progetto indipendente di Kubo, non affiliato a Stream4Me, al team S4Me o a Kodi/XBMC Foundation. Non ospita né distribuisce contenuti.</disclaimer>
+    <assets>
+      <icon>resources/media/icon.jpg</icon>
+      <fanart>resources/media/fanart.png</fanart>
+    </assets>
+    <news>- 0.1.53: anche i contenuti riprodotti da S4Me salgono in cima a Continua a guardare: la voce si tocca quando S4Me scrive la posizione in viewed.
+      - 0.1.52: l'addon è un addon video: in Informazioni il pulsante Apri è attivo e apre il menu; il service parte come prima.
+      - 0.1.51: per le serie in libreria di Kodi il riquadro del prossimo episodio compare una sola volta: l'helper aspetta il riquadro di S4Me e non mostra più il proprio sopra.
+      - 0.1.50: il riquadro del prossimo episodio scrive come quello di S4Me, "Serie - 1x03 | secondi": il titolo della puntata non allunga più la riga.
+      - 0.1.49: il riquadro del prossimo episodio è identico a quello di S4Me (barra in alto a destra, fondo scuro, "Serie - 1x03 - Titolo | secondi" e tasto Annulla) e parte a fine puntata; un click sul riquadro avvia subito la successiva.
+      - 0.1.48: il "prossimo episodio" è un riquadro in alto a destra come quello di S4Me, con titolo della puntata e secondi che mancano, al posto del dialogo di Kodi; indietro o stop lo chiudono senza avviare nulla.
+      - 0.1.47: a fine puntata parte la successiva della stessa serie, con conto alla rovescia annullabile, sia dalle liste dell'helper sia avviando la riproduzione da S4Me; non serve la libreria di Kodi.
+      - 0.1.46: finita una puntata, Continua a guardare (e i suoi widget) porta a quella successiva invece di lasciare la serie fuori lista; la puntata successiva si ricava dalla scheda della serie in cache di S4Me, senza aggiungerla alla libreria di Kodi.
+      - 0.1.45: l'icona delle voci del menu viene passata anche come thumb e poster, così compare sia nelle viste della skin che leggono ListItem.Icon sia in quelle che leggono Art(thumb) o Art(poster).
+      - 0.1.44: le icone delle voci sono quelle del tema di S4Me, con riquadro scuro e glifo bianco; "Elementi nascosti" e "Gestisci collezioni" hanno due icone disegnate nello stesso formato.
+      - 0.1.43: icone interne come quelle di S4Me: glifi bianchi a linea, trasparenti, sopra il riquadro che disegna la skin. Le stesse icone compaiono in fondo alle liste ("Pagina successiva") e nelle pagine delle collezioni.
+      - 0.1.42: icone accanto alle voci del menu (Continua a guardare, Da guardare, Collezioni, Serie già viste, Film visti, Elementi nascosti, Stato, Impostazioni), alle pagine delle collezioni, alla ricerca e a "Pagina successiva".
+      - 0.1.41: le serie non mostrano più una durata ("Serie già viste" con raggruppamento, watchlist e collezioni) e il video finto di S4Me non viene più catturato come se fosse il contenuto, quindi non salva più durate da 1 secondo.
+      - 0.1.40: in fondo alle liste resta solo "Pagina successiva", che scompare all'ultima pagina; il conteggio delle pagine ignora gli elementi senza TMDB, che non vengono mostrati.
+      - 0.1.39: gli episodi senza trama nella cache usano prima quella della stagione e poi quella della serie; la trama letta dal player e dai payload S4Me viene salvata.
+      - 0.1.38: le liste si sfogliano a pagine: in fondo "Pagina successiva" e "Pagina precedente" e il numero di pagina nella categoria, al posto di "Mostra altri".
+      - 0.1.37: esportando le liste il nome predefinito contiene data e ora (sxme-lists-AAAAMMGG-HHMMSS.json), così due esportazioni non si sovrascrivono.
+      - 0.1.36: il tempo accanto al titolo compare solo in "Continua a guardare"; watchlist, collezioni, elementi nascosti e "Già visti" mostrano il solo titolo.
+      - 0.1.35: il contenuto riprodotto da una lista va in cima a "Continua a guardare" anche quando il tag del player non basta a ricavarne la chiave.
+      - 0.1.34: la trama ("plot") arriva dalla cache di S4Me ed è visibile in Informazioni per film, serie ed episodi, anche in watchlist e collezioni; schema del database portato alla versione 3.
+      - 0.1.33: i metadati mancanti si recuperano dalle risposte di ricerca già presenti nella cache di S4Me; "Aggiorna metadati" ritenta anche i segnaposto.
+      - 0.1.32: il sync e i refresh dalla cache scrivono in un'unica transazione, con una sola connessione invece di una per elemento.
+      - 0.1.31: Stato spostato in Dati e sincronizzazione; rimossa la categoria Integrazione.
+      - 0.1.30: nuova icona e fanart in tema S4Me (fondo nero, wordmark grigio con accento blu, triangolo play estruso).
+      - 0.1.29: Impostazioni → Guida con tre guide separate (widget, ripresa e cronologia, watchlist e collezioni); l'elenco delle route torna essenziale.
+      - 0.1.28: la guida dei widget torna nel dialogo, con istruzioni, route delle collezioni e note d'uso.
+      - 0.1.27: Impostazioni → Guida elenca le route dei widget come testo, una riga per lista.
+      - 0.1.26: aggiungendo un episodio a watchlist o collezioni viene salvata la serie, che si apre in S4Me sulle stagioni.
+      - 0.1.25: "Route per i widget" si trova in Impostazioni → Guida, non più nel menu.
+      - 0.1.24: watchlist e collezioni mostrano il nome della serie accanto all'episodio (S01E02 - Serie).
+      - 0.1.23: tornando indietro nel menu non si riaprono più Stato, Route per i widget e Impostazioni; sono azioni e non cartelle.
+      - 0.1.22: pulizia interna senza cambi di comportamento; l'aggiunta a una collezione passa da un'unica funzione condivisa.
+      - 0.1.21: i messaggi di debug ora finiscono in kodi.log con la sola impostazione "Log di debug" attiva; le azioni su collezioni, watchlist e file sono registrate sempre.
+      - 0.1.20: log di debug completo su riproduzione, liste, database e sincronizzazione; creazione del database e schema registrati sempre.
+      - 0.1.19: fermando la riproduzione il video non riparte più in loop; la richiesta di play di Kodi viene risolta sul video finto di S4Me prima di avviare S4Me.
+      - 0.1.18: fermando la riproduzione il video non riparte più in loop; la richiesta di play di Kodi viene risolta su un file muto locale prima di avviare S4Me.
+      - 0.1.17: fermando la riproduzione il video non riparte più in loop; il container torna sulla lista.
+      - 0.1.16: nessun errore "riproduzione non riuscita" a fine episodio; la riproduzione parte da S4Me con RunPlugin.
+      - 0.1.15: impostazioni nel formato 1 di Kodi, con descrizione visibile per ogni voce.
+      - 0.1.14: log nel formato sxme[modulo.funzione:riga] come S4Me e notifiche con l'icona dell'addon.
+      - 0.1.13: impostazioni riordinate per scopo e con una descrizione per ogni voce.
+      - 0.1.12: nessun errore di directory per Stato, Route per i widget e Impostazioni; rimosso ogni dato di ripresa dai ListItem (un solo dialogo, nessun avviso di proprietà deprecata).
+      - 0.1.11: riproduzione affidata direttamente a S4Me (un solo dialogo di ripresa), "Serie già viste", debug nei log attivabile dalle impostazioni.
+      - 0.1.10: elenco degli elementi nascosti, aggiornamento dei metadati, ordine delle collezioni e liste più lunghe.
+      - 0.1.9: l'export delle collezioni permette di scegliere una singola collezione oppure tutte.
+      - 0.1.8: le collezioni si aggiornano subito dopo la creazione, ed export/import distinguono watchlist e collezioni con verifica della scrittura.
+      - 0.1.7: avanzamento configurabile, elementi nascosti, manutenzione database, ricerca nelle liste, "Vai alla serie" e pagina delle route per i widget.
+      - 0.1.6: le chiavi fallback diventano TMDB conservando le liste, e Continua a guardare mostra una riga per serie.
+      - 0.1.5: le liste aggiornano da sole gli elementi nuovi senza riavviare Kodi; la cattura dal player non cancella più locandina e fanart.
+      - 0.1.4: una sola voce Continua a guardare nel menu, senza le liste separate di film e serie.
+      - 0.1.3: watchlist e collezioni ricostruiscono tipo, TMDB e metadati dal payload S4Me; le cartelle serie si aprono invece di essere riprodotte.
+      - 0.1.2: corretto import/export, aggiunte le liste separate di film e serie in Continua a guardare, impostazioni in fondo al menu e rimosso il backup non richiesto.
+      - 0.1.1: corretto il caricamento delle traduzioni italiane.
+      - Prima versione: cronologia, Continua a guardare, Già visti, watchlist, collezioni e widget stabili.</news>
+    <license>GPL-3.0-or-later</license>
+  </extension>
+</addon>
+</addons>
