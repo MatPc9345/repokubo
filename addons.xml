@@ -131,7 +131,7 @@
 <addon
     id="repository.kubo"
     name="Kubo Repository"
-    version="1.0.0"
+    version="1.0.1"
     provider-name="Kubo">
 
     <requires>
@@ -153,11 +153,11 @@
         <description lang="it_IT">Repository di addon per Kodi gestito da Kubo.</description>
         <description lang="en_GB">Kodi add-on repository maintained by Kubo.</description>
         <platform>all</platform>
-        <path>repo/repository.kubo-1.0.0.zip</path>
         <assets>
-            <icon>kubo/icon.png</icon>
-            <fanart>kubo/fanart.png</fanart>
+            <icon>icon.png</icon>
+            <fanart>fanart.png</fanart>
         </assets>
+        <path>repo/repository.kubo-1.0.1.zip</path>
     </extension>
 
 </addon>
