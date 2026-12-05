@@ -102,8 +102,8 @@
 <addon
     id="repository.kubo"
     name="Kubo Repository"
-    version="0.1.0"
-    provider-name="MatPc9345">
+    version="1.0.0"
+    provider-name="Kubo">
 
     <requires>
         <import addon="xbmc.addon" version="12.0.0"/>
@@ -128,7 +128,7 @@
             Kodi add-on repository maintained by Kubo.
         </description>
         <platform>all</platform>
-        <path>repo/repository.kubo-0.1.0.zip</path>
+        <path>repo/repository.kubo-1.0.0.zip</path>
     </extension>
 
 </addon>
@@ -276,6 +276,7 @@ Många befintliga tillägg integreras redan med den här utanför lådan-tjänst
             <screenshot>resources/media/upnext-settings.jpg</screenshot>
             <screenshot>resources/media/upnext-developer.jpg</screenshot>
         </assets>
-    </extension>
+            <path>UpNext+nat80/service.upnext-2.0.30+nat80.6.zip</path>
+</extension>
 </addon>
 </addons>
