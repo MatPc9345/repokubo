@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon
     id="repository.kubo"
-    name="KUBO"
+    name="Kubo Repository"
     version="0.1.0"
-    provider-name="MatPc9345">
+    provider-name="Kubo">
 
     <requires>
         <import addon="xbmc.addon" version="12.0.0"/>
@@ -19,13 +19,13 @@
     </extension>
 
     <extension point="xbmc.addon.metadata">
-        <summary lang="it_IT">Repository ufficiale KUBO</summary>
-        <summary lang="en_GB">KUBO Add-on Repository</summary>
+        <summary lang="it_IT">Repository ufficiale Kubo</summary>
+        <summary lang="en_GB">Kubo Add-on Repository</summary>
         <description lang="it_IT">
-            Repository di addon per Kodi gestito da MatPc9345.
+            Repository di addon per Kodi gestito da Kubo.
         </description>
         <description lang="en_GB">
-            Kodi add-on repository maintained by MatPc9345.
+            Kodi add-on repository maintained by Kubo.
         </description>
         <platform>all</platform>
     </extension>
