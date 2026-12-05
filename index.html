@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KUBO - Kodi Repository</title>
+
+<style>
+:root {
+    --bg: #11151b;
+    --panel: #1b222c;
+    --border: #303b49;
+    --text: #edf2f7;
+    --muted: #9aa8b8;
+    --accent: #e5ad45;
+    --green: #70cf91;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f3ca73, #bd7d1d);
+    color: #20170a;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.panel-header strong {
+    font-size: 16px;
+}
+
+.status {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status.ok {
+    color: var(--green);
+}
+
+.status.error {
+    color: #f08a8a;
+}
+
+.tree {
+    padding: 18px;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 22px;
+    border-left: 1px solid var(--border);
+}
+
+.tree > ul {
+    padding-left: 0;
+    border: 0;
+}
+
+li {
+    margin: 3px 0;
+}
+
+.node {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 34px;
+    padding: 4px 7px;
+    border-radius: 7px;
+}
+
+.node:hover {
+    background: #ffffff0a;
+}
+
+.toggle {
+    width: 19px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.icon {
+    width: 21px;
+    text-align: center;
+}
+
+.folder {
+    color: var(--accent);
+    font-weight: 650;
+}
+
+.file {
+    color: var(--text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.file:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.size {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.hidden {
+    display: none;
+}
+
+.buttons {
+    display: flex;
+    gap: 7px;
+}
+
+button.action {
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #252f3c;
+    color: var(--text);
+    cursor: pointer;
+}
+
+button.action:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.message {
+    padding: 20px 5px;
+    color: var(--muted);
+}
+
+footer {
+    margin-top: 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 22px 12px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .size {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">K</div>
+    <div>
+        <h1>KUBO</h1>
+        <div class="subtitle">
+            Kodi Add-on Repository · MatPc9345
+        </div>
+    </div>
+</header>
+
+<div class="panel">
+
+    <div class="panel-header">
+        <strong>📁 Contenuto della repository</strong>
+
+        <div class="buttons">
+            <button class="action" onclick="expandAll()">
+                Espandi
+            </button>
+
+            <button class="action" onclick="collapseAll()">
+                Comprimi
+            </button>
+        </div>
+
+        <div id="status" class="status">
+            Caricamento...
+        </div>
+    </div>
+
+    <div id="tree" class="tree">
+        <div class="message">
+            Lettura della repository GitHub...
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <a href="https://github.com/MatPc9345/repokubo"
+       target="_blank">
+        Apri repository su GitHub
+    </a>
+    <br><br>
+    KUBO Kodi Repository
+</footer>
+
+</div>
+
+<script>
+
+const OWNER = "MatPc9345";
+const REPO = "repokubo";
+const BRANCH = "main";
+
+const SITE =
+"https://matpc9345.github.io/repokubo/";
+
+const API =
+`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+
+let folders = [];
+
+function formatSize(bytes) {
+
+    if (typeof bytes !== "number") return "";
+
+    if (bytes < 1024)
+        return bytes + " B";
+
+    if (bytes < 1048576)
+        return (bytes / 1024).toFixed(1) + " KB";
+
+    return (bytes / 1048576).toFixed(2) + " MB";
+}
+
+function sortItems(a, b) {
+
+    if (a.type !== b.type)
+        return a.type === "tree" ? -1 : 1;
+
+    return a.name.localeCompare(
+        b.name,
+        "it",
+        { numeric: true, sensitivity: "base" }
+    );
+}
+
+function createNode(item) {
+
+    const li = document.createElement("li");
+    const row = document.createElement("div");
+
+    row.className = "node";
+
+    if (item.type === "tree") {
+
+        const button = document.createElement("button");
+
+        button.className = "toggle";
+        button.textContent = "▼";
+        button.setAttribute("aria-label", "Comprimi cartella");
+
+        const icon = document.createElement("span");
+        icon.className = "icon";
+        icon.textContent = "📁";
+
+        const name = document.createElement("span");
+        name.className = "folder";
+        name.textContent = item.name;
+
+        const children = document.createElement("ul");
+
+        item.children.sort(sortItems).forEach(child => {
+            children.appendChild(createNode(child));
+        });
+
+        button.onclick = () => {
+
+            children.classList.toggle("hidden");
+
+            const closed = children.classList.contains("hidden");
+
+            button.textContent = closed ? "▶" : "▼";
+            icon.textContent = closed ? "📁" : "📂";
+        };
+
+        folders.push({button, children, icon});
+
+        row.append(button, icon, name);
+
+        li.append(row, children);
+
+    } else {
+
+        const spacer = document.createElement("span");
+        spacer.className = "toggle";
+
+        const icon = document.createElement("span");
+        icon.className = "icon";
+
+        const lower = item.name.toLowerCase();
+
+        if (lower.endsWith(".zip"))
+            icon.textContent = "📦";
+        else if (lower.endsWith(".xml"))
+            icon.textContent = "📄";
+        else
+            icon.textContent = "📃";
+
+        const link = document.createElement("a");
+
+        link.className = "file";
+        link.textContent = item.name;
+
+        link.href = SITE + item.path
+            .split("/")
+            .map(encodeURIComponent)
+            .join("/");
+
+        link.target = "_blank";
+        link.rel = "noopener";
+
+        if (lower.endsWith(".zip"))
+            link.setAttribute("download", item.name);
+
+        const size = document.createElement("span");
+        size.className = "size";
+        size.textContent = formatSize(item.size);
+
+        row.append(spacer, icon, link, size);
+
+        li.appendChild(row);
+    }
+
+    return li;
+}
+
+function buildTree(items) {
+
+    const root = {
+        type: "tree",
+        children: []
+    };
+
+    const directories = {
+        "": root
+    };
+
+    items.forEach(item => {
+
+        if (item.type !== "blob")
+            return;
+
+        if (item.path.startsWith(".git/"))
+            return;
+
+        const parts = item.path.split("/");
+        let parent = root;
+        let current = "";
+
+        parts.forEach((part, index) => {
+
+            current = current
+                ? current + "/" + part
+                : part;
+
+            const isFile = index === parts.length - 1;
+
+            if (isFile) {
+
+                parent.children.push({
+                    name: part,
+                    path: item.path,
+                    type: "blob",
+                    size: item.size
+                });
+
+            } else {
+
+                if (!directories[current]) {
+
+                    const directory = {
+                        name: part,
+                        type: "tree",
+                        children: []
+                    };
+
+                    directories[current] = directory;
+                    parent.children.push(directory);
+                }
+
+                parent = directories[current];
+            }
+        });
+    });
+
+    return root;
+}
+
+async function loadRepository() {
+
+    const tree = document.getElementById("tree");
+    const status = document.getElementById("status");
+
+    try {
+
+        const response = await fetch(API, {
+            headers: {
+                "Accept": "application/vnd.github+json"
+            },
+            cache: "no-store"
+        });
+
+        if (!response.ok)
+            throw new Error("HTTP " + response.status);
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.tree))
+            throw new Error("Risposta GitHub non valida");
+
+        const root = buildTree(data.tree);
+
+        folders = [];
+
+        const ul = document.createElement("ul");
+
+        root.children.sort(sortItems).forEach(item => {
+            ul.appendChild(createNode(item));
+        });
+
+        tree.replaceChildren();
+
+        if (root.children.length === 0) {
+
+            tree.textContent =
+                "La repository non contiene file.";
+
+        } else {
+
+            tree.appendChild(ul);
+        }
+
+        status.textContent =
+            "Online · " + root.children.length + " elementi nella radice";
+
+        status.className = "status ok";
+
+    } catch (error) {
+
+        tree.replaceChildren();
+
+        const message = document.createElement("div");
+
+        message.className = "message";
+        message.textContent =
+            "Errore nel caricamento: " + error.message;
+
+        tree.appendChild(message);
+
+        status.textContent = "Errore";
+        status.className = "status error";
+    }
+}
+
+function expandAll() {
+
+    folders.forEach(folder => {
+
+        folder.children.classList.remove("hidden");
+        folder.button.textContent = "▼";
+        folder.icon.textContent = "📂";
+    });
+}
+
+function collapseAll() {
+
+    folders.forEach(folder => {
+
+        folder.children.classList.add("hidden");
+        folder.button.textContent = "▶";
+        folder.icon.textContent = "📁";
+    });
+}
+
+loadRepository();
+
+</script>
+
+</body>
+</html>
