@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon
     id="repository.kubo"
@@ -23,10 +22,10 @@
         <summary lang="it_IT">Repository ufficiale KUBO</summary>
         <summary lang="en_GB">KUBO Add-on Repository</summary>
         <description lang="it_IT">
-            Repository di addon per Kodi gestita da KUBO.
+            Repository di addon per Kodi gestito da MatPc9345.
         </description>
         <description lang="en_GB">
-            Kodi add-on repository maintained by KUBO.
+            Kodi add-on repository maintained by MatPc9345.
         </description>
         <platform>all</platform>
     </extension>
