@@ -3,5 +3,5 @@ Repository di addon per Kodi gestita da Kubo.
 
 ## Installazione in Kodi
 
-- Usa File manager → `https://matpc9345.github.io/repokubo/`
-- Oppure installa prima il repo zip (se disponibile) e después configura la sorgente repository.
+- Gestione file → Aggiungi sorgente → `https://matpc9345.github.io/repokubo/`
+- Add-on → Installa da file zip, per installare gli addon presenti nel reposytory.
