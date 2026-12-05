@@ -3,7 +3,7 @@
     id="repository.kubo"
     name="Kubo Repository"
     version="0.1.0"
-    provider-name="Kubo">
+    provider-name="MatPc9345">
 
     <requires>
         <import addon="xbmc.addon" version="12.0.0"/>
