@@ -125,7 +125,7 @@
         <assets>
             <icon>icon.png</icon>
         </assets>
-        <path>repo/repository.jurialmunkey-3.7.zip</path>
+        <path>repo/repository.jurialmunkey/repository.jurialmunkey-3.7.zip</path>
     </extension>
 </addon>
 <addon
@@ -157,7 +157,7 @@
             <icon>icon.png</icon>
             <fanart>fanart.png</fanart>
         </assets>
-        <path>repo/repository.kubo-1.0.1.zip</path>
+        <path>repo/repository.kubo/repository.kubo-1.0.1.zip</path>
     </extension>
 
 </addon>
@@ -180,7 +180,7 @@
         <assets>
             <icon>resources/icon.png</icon>
         </assets>
-        <path>repo/repository.tidb.repo-2.0.0.zip</path>
+        <path>repo/repository.tidb/repository.tidb.repo-2.0.0.zip</path>
     </extension>
 </addon>
 <addon id="script.sxme.helper" name="SXMe Helper" version="0.1.53" provider-name="Kubo">
