@@ -49,7 +49,3 @@ GitHub Pages serve i file già commitati; non serve build né action se la repo 
 - Usa File manager → `https://matpc9345.github.io/repokubo/`
 - Oppure installa prima il repo zip (se disponibile) e depois configura la sorgente repository.
 
-## Riferimenti
-
-- Esempio funzionante: https://github.com/campipaolo/service.upnext
-- Indice zip: https://campipaolo.github.io/service.upnext/service.upnext/
