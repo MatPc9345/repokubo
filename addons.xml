@@ -215,7 +215,7 @@
       - 0.1.1: corretto il caricamento delle traduzioni italiane.
       - Prima versione: cronologia, Continua a guardare, Già visti, watchlist, collezioni e widget stabili.</news>
     <license>GPL-3.0-or-later</license>
-        <path>SXMe%20Helper/script.sxme.helper-0.1.53.zip</path>
+        <path>script.sxme.helper/script.sxme.helper-0.1.53.zip</path>
     </extension>
 </addon>
 <addon id="service.upnext" name="UpNext" version="2.0.30+nat80.6" provider-name="im85288, MoojMidge, nat80">
