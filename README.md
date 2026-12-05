@@ -16,9 +16,10 @@ repokubo/
 ├── repository.kubo/                 # cartella del repository add-on
 │   ├── addon.xml
 │   └── index.html
+├── repository.kubo-0.1.0.zip       # installazione repository (da mantenere uno solo)
 └── service.addon.example/           # (da creare) prima cartella di addon
-    ├── service.addon.example-0.1.0.zip
-    └── ...
+     ├── service.addon.example-0.1.0.zip
+     └── ...
 ```
 
 Il percorso che Kodi deve usare come sorgente è:
@@ -47,5 +48,9 @@ GitHub Pages serve i file già commitati; non serve build né action se la repo 
 ## Installazione in Kodi
 
 - Usa File manager → `https://matpc9345.github.io/repokubo/`
-- Oppure installa prima il repo zip (se disponibile) e depois configura la sorgente repository.
+- Oppure installa prima il repo zip (se disponibile) e después configura la sorgente repository.
 
+## Note
+
+- La repository ha un solo file zip di installazione: `repository.kubo-0.1.0.zip`.
+- `repository.kubo.zip` è stato rimosso perché duplicato.
