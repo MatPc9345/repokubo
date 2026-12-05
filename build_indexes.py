@@ -87,6 +87,35 @@ def extract_addon_element(zip_path: Path):
     return addon_id, addon_version, element
 
 
+def _inject_path(element: str, rel_path: str) -> str:
+    """Add or replace <path> inside the xbmc.addon.metadata extension.
+
+    Kodi uses this path (relative to the repository datadir) to download the
+    add-on zip. Generating it from the real file location makes the catalog
+    correct regardless of how the zip or its folder is named.
+    """
+    def _repl(m):
+        open_tag, inner, close_tag = m.group(1), m.group(2), m.group(3)
+        if re.search(r"<path>.*?</path>", inner, re.DOTALL):
+            inner = re.sub(r"<path>.*?</path>", f"<path>{rel_path}</path>", inner,
+                           count=1, flags=re.DOTALL)
+        else:
+            inner = inner.rstrip() + f"\n        <path>{rel_path}</path>\n    "
+        return open_tag + inner + close_tag
+
+    new_element, count = re.subn(
+        r'(<extension\s+point="xbmc\.addon\.metadata"[^>]*>)(.*?)(</extension>)',
+        _repl, element, count=1, flags=re.DOTALL | re.IGNORECASE,
+    )
+    if count == 0:
+        # no metadata extension found: append one before </addon>
+        path_block = (f'    <extension point="xbmc.addon.metadata">\n'
+                      f'        <path>{rel_path}</path>\n'
+                      f'    </extension>\n')
+        new_element = element.replace("</addon>", path_block + "</addon>", 1)
+    return new_element
+
+
 def build_addons_xml(zips):
     # group by addon id, pick zip with lexically largest basename
     groups = {}
@@ -101,6 +130,8 @@ def build_addons_xml(zips):
         if info is None:
             continue
         addon_id, _version, element = info
+        rel_path = zp.relative_to(ROOT).as_posix()
+        element = _inject_path(element, rel_path)
         # extra safety: never import a repo/* add-on other than repository.kubo
         if len(rel_parts) > 1 and rel_parts[0] == "repo" and addon_id != "repository.kubo":
             continue
