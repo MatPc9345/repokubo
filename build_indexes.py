@@ -32,6 +32,13 @@ ROOT = Path(__file__).resolve().parent
 EXCLUDE_DIRS = {".git", ".freebuff", ".github", "__pycache__", "node_modules"}
 # Files that are never listed in an index.html.
 HIDDEN_PREFIX = "."
+# Only Kodi-relevant files are listed in an index.html (no dev/tracking files).
+INDEX_ALLOWED_FILES = {"addons.xml", "addons.xml.md5"}
+
+def is_listed_file(name: str) -> bool:
+    if name.lower().endswith(".zip"):
+        return True
+    return name in INDEX_ALLOWED_FILES
 
 
 def is_excluded_dir(name: str) -> bool:
@@ -157,6 +164,8 @@ def generate_indexes(root: Path):
             if fn.startswith(HIDDEN_PREFIX):
                 continue
             if fn == "index.html":
+                continue
+            if not is_listed_file(fn):
                 continue
             entries.append((fn, False))
         content = make_index_html(dir_name, entries)
