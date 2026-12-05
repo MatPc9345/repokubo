@@ -121,12 +121,8 @@
     <extension point="xbmc.addon.metadata">
         <summary lang="it_IT">Repository ufficiale Kubo</summary>
         <summary lang="en_GB">Kubo Add-on Repository</summary>
-        <description lang="it_IT">
-            Repository di addon per Kodi gestito da Kubo.
-        </description>
-        <description lang="en_GB">
-            Kodi add-on repository maintained by Kubo.
-        </description>
+        <description lang="it_IT">Repository di addon per Kodi gestito da Kubo.</description>
+        <description lang="en_GB">Kodi add-on repository maintained by Kubo.</description>
         <platform>all</platform>
         <path>repo/repository.kubo-1.0.0.zip</path>
     </extension>
