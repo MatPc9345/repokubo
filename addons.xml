@@ -183,7 +183,7 @@
         <path>repo/repository.tidb/repository.tidb.repo-2.0.0.zip</path>
     </extension>
 </addon>
-<addon id="script.sxme.helper" name="SXMe Helper" version="0.1.53" provider-name="Kubo">
+<addon id="script.sxme.helper" name="SXMe Helper" version="0.1.78" provider-name="Kubo">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -215,7 +215,32 @@
       <icon>resources/media/icon.jpg</icon>
       <fanart>resources/media/fanart.png</fanart>
     </assets>
-    <news>- 0.1.53: anche i contenuti riprodotti da S4Me salgono in cima a Continua a guardare: la voce si tocca quando S4Me scrive la posizione in viewed.
+    <news>- 0.1.78: canale e server si leggono da S4Me (`channels.json`, `servers/*`) e valgono per tutti i canali, anche quelli aggiunti dopo: niente host cablati, contesto registrato al play, pagina del canale anche con i campi `contentSeason`/`contentEpisodeNumber`, cache con scadenza, videoteca riconosciuta anche da TMDB e titolo originale. Impostazioni Debug diventano Avanzate con Integrazione S4Me: ponte ai canali, controllo del server e scritture di S4Me (spente: importare un canale non può scrivere in channels.json o nel suo database).
+      - 0.1.77: prima di forzare canale e server dell'ultima riproduzione l'helper chiede al server di S4Me se ha la pagina (`server_works`): se è bloccato (per esempio Vidxgo 403) lascia a S4Me l'elenco normale, che passa al server successivo, invece di mostrare l'errore del server forzato.
+      - 0.1.76: l'item passato al canale S4Me era costruito con argomenti a nome (`_item() got an unexpected keyword argument 'channel'`), quindi la pagina dell'episodio non veniva chiesta al canale; ora si passa il dizionario che `Item` accetta.
+      - 0.1.75: l'import dei canali S4Me rimette su xbmc i nomi spostati in xbmcvfs (`translatePath`), come fa default.py di S4Me; il target TMDb/Vidxgo porta `tmdb_diretto`, altrimenti S4Me ignora server e URL e riparte da VixSrc.
+      - 0.1.74: VixSrc ora passa da vixsrc.to e StreamingCommunity da vixcloud.cc: il riconoscimento del canale non li scambia più, e Continua a guardare chiede al canale anche la pagina dell'episodio.
+      - 0.1.73: la puntata successiva e Continua a guardare riusano lo stesso canale e server S4Me dell'ultima riproduzione (dall'host o dal Referer dell'URL in riproduzione), invece di far ripartire sempre il canale TMDb; la pagina dell'episodio la costruisce il canale di S4Me.
+      - 0.1.72: le voci Serie già viste, Film visti, Cerca e Stato del menu si possono togliere dalle impostazioni (Generale → Menu); Continua a guardare, Da guardare, Collezioni e Impostazioni restano sempre.
+      - 0.1.71: nelle impostazioni la categoria Liste si chiama Generale e le impostazioni sono divise in gruppi con un'intestazione: Generale in Liste e Menu, Dati e sincronizzazione in Sincronizzazione, Liste e file e Manutenzione.
+      - 0.1.70: le serie non spariscono più da Continua a guardare quando S4Me segna vista l'ultima puntata: la puntata successiva si ricava anche dalle schede incomplete della cache (senza "ultima in onda" o senza elenco stagioni).
+      - 0.1.69: le serie e i film riprodotti da S4Me non spariscono più da Continua a guardare: l'helper salva la posizione reale letta dal player e la usa quando S4Me la azzera segnando la puntata come vista.
+      - 0.1.68: nuova voce "Cerca" nel menu: ricerca film, serie TV e persone del canale TMDB di S4Me, con le ultime ricerche e "Cancella cronologia" in fondo alla pagina.
+      - 0.1.67: nuova impostazione "Voce Elementi nascosti nel menu" (attiva): togliendola, la voce Elementi nascosti non compare nel menu.
+      - 0.1.66: Continua a guardare si apre più in fretta: la cache TMDB di S4Me è letta una volta sola e solo se serve, lo schema del database non viene più riapplicato a ogni apertura e gli elementi si leggono con una sola query.
+      - 0.1.65: le puntate usano la copertina della serie invece del fermo immagine della singola puntata, in tutte le liste, in Continua a guardare e nelle informazioni durante la riproduzione.
+      - 0.1.64: il riquadro del prossimo episodio torna a comparire anche quando il player riporta una durata parziale (stream HLS appena aperti): in quel caso si usa la durata della puntata presa da TMDB.
+      - 0.1.63: il riquadro del prossimo episodio non compare più dopo pochi secondi e fermare la puntata non avvia più la successiva: la durata riportata dal player conta solo se plausibile e stabile (gli stream HLS appena aperti riportano una finestra di pochi secondi).
+      - 0.1.62: durante la riproduzione OSD e Informazioni mostrano trama, anno, locandina, fanart, stagione e puntata: i metadati viaggiano nel payload S4Me, da cui S4Me crea il ListItem della riproduzione.
+      - 0.1.61: aggiornamento dei metadati dell'elemento in riproduzione con Player.updateInfoTag, sostituito in 0.1.62.
+      - 0.1.60: a fine puntata lo stop del player passa dal builtin e i primi 1,5 s restano in Python puro (lo stesso fix di S4Me per vidxgo), così Kodi non resta appeso 20 s per sonda quando l'helper avvia la puntata successiva.
+      - 0.1.59: le puntate della videoteca di S4Me non hanno più il riquadro dell'helper, anche con il prossimo episodio spento in S4Me; percentuale predefinita 97%.
+      - 0.1.58: nelle impostazioni "Tipo di attesa" sceglie fra percentuale e secondi fissi e compare solo il valore della modalità scelta; con "Prossimo episodio" spento le voci collegate sono nascoste.
+      - 0.1.57: il riquadro del prossimo episodio può comparire a una percentuale della puntata (predefinita, 90-100% a passi di 0,5) oppure a secondi fissi (20-240, come S4Me).
+      - 0.1.56: il prossimo episodio delle serie nella videoteca di S4Me lo gestisce S4Me (impostazione propria del plugin), quindi l'helper non mostra più il proprio riquadro; nuova opzione per forzarlo.
+      - 0.1.55: le puntate riprodotte dalla libreria di Kodi non mostrano più il riquadro dell'helper: la provenienza viene letta all'apertura della riproduzione, quando il `.strm` è ancora visibile.
+      - 0.1.54: nuova impostazione "Anche per le serie in libreria di Kodi" (spenta): le puntate riprodotte dalla libreria di Kodi non hanno più il riquadro né l'avvio dell'helper, se ne occupa S4Me come prima.
+      - 0.1.53: anche i contenuti riprodotti da S4Me salgono in cima a Continua a guardare: la voce si tocca quando S4Me scrive la posizione in viewed.
       - 0.1.52: l'addon è un addon video: in Informazioni il pulsante Apri è attivo e apre il menu; il service parte come prima.
       - 0.1.51: per le serie in libreria di Kodi il riquadro del prossimo episodio compare una sola volta: l'helper aspetta il riquadro di S4Me e non mostra più il proprio sopra.
       - 0.1.50: il riquadro del prossimo episodio scrive come quello di S4Me, "Serie - 1x03 | secondi": il titolo della puntata non allunga più la riga.
@@ -270,7 +295,7 @@
       - 0.1.1: corretto il caricamento delle traduzioni italiane.
       - Prima versione: cronologia, Continua a guardare, Già visti, watchlist, collezioni e widget stabili.</news>
     <license>GPL-3.0-or-later</license>
-        <path>script.sxme.helper/script.sxme.helper-0.1.53.zip</path>
+        <path>script.sxme.helper/script.sxme.helper-0.1.78.zip</path>
     </extension>
 </addon>
 <addon id="service.upnext" name="UpNext" version="2.0.30+nat80.6" provider-name="im85288, MoojMidge, nat80">
