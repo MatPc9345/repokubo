@@ -183,7 +183,7 @@
         <path>repo/repository.tidb/repository.tidb.repo-2.0.0.zip</path>
     </extension>
 </addon>
-<addon id="script.sxme.helper" name="SXMe Helper" version="0.1.78" provider-name="Kubo">
+<addon id="script.sxme.helper" name="SXMe Helper" version="0.2.3" provider-name="Kubo">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -215,7 +215,31 @@
       <icon>resources/media/icon.jpg</icon>
       <fanart>resources/media/fanart.png</fanart>
     </assets>
-    <news>- 0.1.78: canale e server si leggono da S4Me (`channels.json`, `servers/*`) e valgono per tutti i canali, anche quelli aggiunti dopo: niente host cablati, contesto registrato al play, pagina del canale anche con i campi `contentSeason`/`contentEpisodeNumber`, cache con scadenza, videoteca riconosciuta anche da TMDB e titolo originale. Impostazioni Debug diventano Avanzate con Integrazione S4Me: ponte ai canali, controllo del server e scritture di S4Me (spente: importare un canale non può scrivere in channels.json o nel suo database).
+    <news>- 0.2.3: nuova impostazione Manutenzione automatica in Dati e sincronizzazione: ogni settimana, ogni mese (predefinito), ogni 3 mesi, ogni anno o spenta. Il service sistema da solo il database dell'helper, senza finestre: toglie i titoli non più in cronologia e rilegge i metadati dalla cache di S4Me.
+      - 0.2.2: Guardati recentemente mostra una riga per titolo: solo il nome della serie, che si apre in S4Me, oppure il titolo del film; niente data e niente puntata. Vale l'impostazione Includi film di Continua a guardare.
+      - 0.2.1: Guardati recentemente segue le impostazioni di Continua a guardare e non mostra la data.
+      - 0.2.0: nuova lista Guardati recentemente, sotto Continua a guardare: mostra film e puntate dalla visione più recente, compresi quelli finiti.
+      - 0.1.99: l'impostazione Avanzamento nella lista si vede anche nelle viste della skin che leggono ListItem.Title: l'avanzamento (tempo visto, tempo rimanente o percentuale) arriva nella stessa riga dell'etichetta.
+      - 0.1.98: le notifiche delle puntate arrivano anche quando la scheda della serie in cache è vecchia: contano le date della pagina di stagione, e una volta al giorno l'helper aggiorna le date delle serie seguite chiedendole a TMDB tramite S4Me, salvandole nel proprio database. Nuova pagina Prossime puntate in Serie seguite: mostra le date salvate delle puntate future di ogni serie seguita, dalla più vicina.
+      - 0.1.97: le notifiche possono includere anche le serie aggiunte alla videoteca di S4Me, con un interruttore in Impostazioni → Notifiche; restano fuori da Serie seguite. La categoria si chiama Notifiche delle serie.
+      - 0.1.96: le voci del menu mostrano la propria icona anche nelle viste della skin Estuary che, con un tipo di contenuto impostato, disegnano l'icona di cartella al posto dell'icona della voce.
+      - 0.1.95: la riga della puntata mostra serie, stagione/puntata e titolo anche nelle viste della skin che leggono ListItem.Title invece di ListItem.Label (Continua a guardare, Serie già viste, watchlist e collezioni).
+      - 0.1.94: rimossa la funzione Filtra dalle liste (voce in cima, `mode=filter`, parametro `filter` e stringhe 32340-32345). Restano voto, generi e cast nelle righe.
+      - 0.1.93: le righe delle puntate mostrano sempre serie, stagione/puntata e titolo, anche per le voci di TMDB Helper che prima davano solo il titolo della puntata; Serie seguite e Ultimi avvisi mostrano la data.
+      - 0.1.92: le liste mostrano voto e cast presi dalla cache di S4Me, senza API nuove; in cima c'è Filtra (Film, Serie, Puntate, voto 7 o 8 o più) e il menu Ordinamento della skin funziona su titolo, anno, voto e data. Con Prossimo episodio spento i dati della puntata successiva vanno all'addon Up Next; ogni modifica avvisa i widget (segnale sxme_refresh).
+      - 0.1.91: le collezioni hanno le azioni di "I miei link" di S4Me: rinomina, descrizione, duplica, informazioni, sposta in cima/su/giù/in fondo. Il menu contestuale su una collezione apre tutte le azioni, con Sposta su e Sposta giù pronte; quello su un elemento rinomina il titolo (solo in quella collezione), lo sposta in un'altra collezione o lo riordina.
+      - 0.1.90: imposta il valore predefinito di "Ogni quanto controllare" su 12 ore, che era già il valore attuale. "Ogni quanto controllare" ora ha una voce chiara in Impostazioni → Notifiche delle serie seguite (1, 6, 12, 24 o 48 ore). La voce non apriva più le impostazioni: il controllo spinner non aveva un attributo `format` valido, Kodi segnava un errore e impediva di leggere la voce. Il valore salvato resta in minuti.
+      - 0.1.88: Ogni quanto controllare è una scelta fra 1, 6, 12 e 24 ore invece di uno slider in minuti; il valore salvato resta in minuti e il predefinito è 12 ore, quindi le impostazioni già esistenti valgono come prima.
+      - 0.1.87: le tre ricerche del menu dicono che cercano su TMDB: Cerca film, Cerca serie TV e Cerca persone. I risultati sono sempre quelli del canale TMDB di S4Me.
+      - 0.1.86: la tabella degli avvisi già dati non cresce all'infinito: le chiavi più vecchie di 90 giorni vengono cancellate (le stagioni senza data restano) e ne restano al massimo 2000, quindi il database non si gonfia col passare degli anni.
+      - 0.1.85: gli avvisi delle serie seguite arrivano in un solo messaggio, e in cima a Serie seguite ci sono Avvisi di oggi e Ultimi avvisi (ultimi 7 giorni), che aprono la serie in S4Me. Lo storico sta in JSON dentro meta, quindi lo schema del database resta il 6.
+      - 0.1.84: l'avviso si può leggere in una finestra di testo scorrevole invece che nella notifica di Kodi, ripetere a ogni avvio e avvisare una nuova stagione sia il giorno prima sia il giorno dell'uscita. Le serie controllate solo perché sono in Continua a guardare non vengono più aggiunte a Serie seguite, e la voce Serie seguite si può togliere dal menu.
+      - 0.1.83: le notifiche ora riguardano solo le serie nella nuova lista **Serie seguite**, che si apre dal menu e si gestisce dal menu contestuale. Le date della scheda (ultima e prossima puntata, stagioni) vengono salvate nel database dell'helper, quindi l'avviso arriva anche se S4Me svuota la cache; una serie seguita con una puntata già uscita compare anche in Continua a guardare. In Impostazioni → Notifiche delle serie seguite ci sono due nuove opzioni: controllare anche le serie in Continua a guardare (spenta) e avvisare una stagione annunciata senza data (spenta).
+      - 0.1.82: nuove notifiche per le serie che segui, con le date già salvate da S4Me: il giorno in cui esce una puntata e, se vuoi, il giorno prima dell'inizio di una nuova stagione. Si accendono, si spengono e si possono controllare subito da Impostazioni → Notifiche, con suono opzionale; ogni avviso compare una sola volta.
+      - 0.1.81: in Continua a guardare la riga di una serie mostra la puntata che stai riprendendo, non quella successiva dedotta: rivedendo per esempio S1E2 mentre la serie ha già puntate più avanti, la voce resta su S1E2 invece di sparire dietro all'episodio successivo.
+      - 0.1.80: le voci di Avanzate sulla integrazione con S4Me spiegano in parole semplici cosa cambia per la puntata o il film che stai guardando: link aggiornato chiesto a S4Me, controllo che il server risponda, e permesso a S4Me di aggiornare i propri dati (spento).
+      - 0.1.79: Continua a guardare ricorda una riproduzione interrotta anche quando S4Me ha già azzerato la posizione: la sessione di visione resta aperta fino alla fine o allo stop e si chiude alla fine naturale. La posizione viene ricampionata anche rivedendo lo stesso titolo nella stessa sessione di Kodi.
+      - 0.1.78: canale e server si leggono da S4Me (`channels.json`, `servers/*`) e valgono per tutti i canali, anche quelli aggiunti dopo: niente host cablati, contesto registrato al play, pagina del canale anche con i campi `contentSeason`/`contentEpisodeNumber`, cache con scadenza, videoteca riconosciuta anche da TMDB e titolo originale. Impostazioni Debug diventano Avanzate con Integrazione S4Me: ponte ai canali, controllo del server e scritture di S4Me (spente: importare un canale non può scrivere in channels.json o nel suo database).
       - 0.1.77: prima di forzare canale e server dell'ultima riproduzione l'helper chiede al server di S4Me se ha la pagina (`server_works`): se è bloccato (per esempio Vidxgo 403) lascia a S4Me l'elenco normale, che passa al server successivo, invece di mostrare l'errore del server forzato.
       - 0.1.76: l'item passato al canale S4Me era costruito con argomenti a nome (`_item() got an unexpected keyword argument 'channel'`), quindi la pagina dell'episodio non veniva chiesta al canale; ora si passa il dizionario che `Item` accetta.
       - 0.1.75: l'import dei canali S4Me rimette su xbmc i nomi spostati in xbmcvfs (`translatePath`), come fa default.py di S4Me; il target TMDb/Vidxgo porta `tmdb_diretto`, altrimenti S4Me ignora server e URL e riparte da VixSrc.
@@ -295,7 +319,7 @@
       - 0.1.1: corretto il caricamento delle traduzioni italiane.
       - Prima versione: cronologia, Continua a guardare, Già visti, watchlist, collezioni e widget stabili.</news>
     <license>GPL-3.0-or-later</license>
-        <path>script.sxme.helper/script.sxme.helper-0.1.78.zip</path>
+        <path>script.sxme.helper/script.sxme.helper-0.2.3.zip</path>
     </extension>
 </addon>
 <addon id="service.upnext" name="UpNext" version="2.0.30+nat80.6" provider-name="im85288, MoojMidge, nat80">
